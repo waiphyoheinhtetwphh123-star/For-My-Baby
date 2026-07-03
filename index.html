@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For My Baby ❤️</title>
+
+<style>
+    
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial, Helvetica, sans-serif;
+}
+
+body{
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    height:100vh;
+    overflow:hidden;
+    background:linear-gradient(135deg,#ff758c,#ff7eb3,#ffd3e0);
+}
+
+.card{
+    width:90%;
+    max-width:650px;
+    padding:40px;
+    text-align:center;
+    background:rgba(255,255,255,0.18);
+    backdrop-filter:blur(12px);
+    border-radius:20px;
+    color:white;
+    box-shadow:0 10px 30px rgba(0,0,0,.25);
+    z-index:10;
+}
+
+h1{
+    font-size:42px;
+    margin-bottom:20px;
+}
+
+p{
+    font-size:20px;
+    line-height:1.8;
+}
+
+button{
+    margin-top:30px;
+    padding:15px 35px;
+    border:none;
+    border-radius:50px;
+    background:#ff2d55;
+    color:white;
+    font-size:18px;
+    cursor:pointer;
+    transition:.3s;
+}
+
+button:hover{
+    transform:scale(1.08);
+}
+
+#love{
+    display:none;
+    margin-top:30px;
+    animation:fade 1s ease;
+}
+
+@keyframes fade{
+    from{
+        opacity:0;
+        transform:translateY(20px);
+    }
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+}
+
+.heart{
+    position:absolute;
+    color:#ff2d55;
+    animation:float linear infinite;
+}
+
+@keyframes float{
+    from{
+        transform:translateY(100vh);
+        opacity:0;
+    }
+    to{
+        transform:translateY(-120px);
+        opacity:1;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="card">
+
+<h1>❤️ To My Baby (Tuyết Minh) ❤️</h1>
+
+<p>
+Hi Baby,
+
+Every time I see you,
+my heart beats a little faster.
+
+Your smile brightens my day,
+your laugh makes me smile,
+and just talking with you makes me happier than you know.
+
+There is something I've wanted to tell you for a long time...
+</p>
+
+<button onclick="showLove()">❤️ Open My Heart ❤️</button>
+
+<div id="love">
+
+<h2>I Like You ❤️</h2>
+
+<p>
+Dear Baby,
+
+I truly like you.
+
+Maybe I'm not perfect,
+but every feeling I have for you is real.
+
+Thank you for always being yourself.
+Your kindness, your smile, and your beautiful heart are the reasons I admire you so much.
+
+I don't want to rush you or make you feel uncomfortable.
+
+I only want you to know that you are someone very special to me.
+
+If one day you give me a chance,
+I promise to respect you,
+care for you,
+support you,
+and do my best to make you smile every single day.
+
+No matter what your answer is,
+thank you for coming into my life.
+
+You'll always have a special place in my heart.
+
+❤️ I like you, Baby. ❤️
+</p>
+
+</div>
+
+</div>
+
+<script>
+const music = document.getElementById("bgMusic");
+
+function showLove() {
+
+    // Show love message
+    document.getElementById("love").style.display = "block";
+
+    // Hide button
+    document.querySelector("button").style.display = "none";
+
+    // Scroll to the message
+    document.getElementById("love").scrollIntoView({
+        behavior: "smooth"
+    });
+
+    // Fade in music
+    music.volume = 100;
+    music.play();
+
+    let volume = 0;
+
+    const fade = setInterval(function () {
+        if (volume < 0.35) {
+            volume += 0.02;
+            music.volume = volume;
+        } else {
+            clearInterval(fade);
+        }
+    }, 200);
+}
+
+function createHeart() {
+
+    const heart = document.createElement("div");
+
+    heart.className = "heart";
+    heart.innerHTML = "❤️";
+
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.fontSize = (15 + Math.random() * 30) + "px";
+    heart.style.animationDuration = (5 + Math.random() * 5) + "s";
+
+    document.body.appendChild(heart);
+
+    setTimeout(function () {
+        heart.remove();
+    }, 10000);
+}
+
+setInterval(createHeart, 250);
+
+</script>
+
+</body>
+</html>
